@@ -1,26 +1,129 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Palette officielle de la charte graphique */
+  --color-ink: #2c2415;
+  --color-ink-soft: #3d3220;
+  --color-muted: #6e5b42;
+  --color-bg: #faf4e8;
+  --color-paper: #f5edd8;
+  --color-paper-deep: #ede1c3;
+  --color-gold: #d59a31;
+  --color-gold-deep: #b27d1e;
+  --color-flame: #a22322;
+  --color-flame-bright: #c93428;
+  --color-ember: #e87722;
+
+  /* Typography */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Manrope", "Inter", system-ui, sans-serif;
+
+  /* Shadows warm-toned */
+  --shadow-soft: 0 1px 2px rgb(44 36 21 / 0.04), 0 4px 16px rgb(44 36 21 / 0.06);
+  --shadow-lift: 0 4px 12px rgb(44 36 21 / 0.08), 0 20px 40px rgb(44 36 21 / 0.12);
+  --shadow-ember: 0 8px 32px rgb(162 35 34 / 0.18);
+
+  /* Easings éditoriaux */
+  --ease-warm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga", "calt";
+  }
+
+  ::selection {
+    background-color: var(--color-flame);
+    color: var(--color-bg);
+  }
+
+  /* Scrollbar sobre */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-paper);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink);
+    border-radius: 999px;
+    border: 2px solid var(--color-paper);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  /* Grain subtil ajouté au ivoire pour donner texture papier */
+  .bg-grain {
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(213, 154, 49, 0.03) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(162, 35, 34, 0.03) 0%, transparent 40%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.25'/%3E%3C/svg%3E");
+  }
+
+  /* Divider ethnique (inspiré des motifs du logo), utilisé entre sections */
+  .divider-ethnic {
+    --dot: var(--color-gold);
+    height: 32px;
+    background-image:
+      linear-gradient(90deg, transparent 0 calc(50% - 48px), var(--color-ink) calc(50% - 48px) calc(50% - 44px), transparent calc(50% - 44px) calc(50% - 8px), var(--dot) calc(50% - 8px) calc(50% + 8px), transparent calc(50% + 8px) calc(50% + 44px), var(--color-ink) calc(50% + 44px) calc(50% + 48px), transparent calc(50% + 48px));
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% 1px;
+  }
+
+  /* Texte en gradient chaud pour les prix / accents */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-ember) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Curseur feu pour certains éléments interactifs */
+  .cursor-ember {
+    cursor: pointer;
+  }
+
+  /* Reveal orchestré — classes appliquées par Motion */
+  .reveal-init {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  25% { opacity: 0.92; transform: scale(1.04) rotate(-1deg); }
+  50% { opacity: 0.96; transform: scale(0.98) rotate(1deg); }
+  75% { opacity: 0.98; transform: scale(1.02) rotate(-0.5deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-flicker { animation: flicker 3s ease-in-out infinite; }
+.animate-float { animation: float-slow 6s var(--ease-warm) infinite; }
+.animate-marquee { animation: marquee 40s linear infinite; }
