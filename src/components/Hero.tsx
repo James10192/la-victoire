@@ -127,7 +127,7 @@ export default function Hero() {
             className="max-w-xl text-base md:text-lg text-[var(--color-bg)]/80 leading-relaxed mb-10"
           >
             Poisson et poulet braisés sur charbon, foutou, placali, garba. La cuisine
-            ivoirienne de Nancy — servie par WhatsApp, Glovo et Jumia Food.
+            ivoirienne de Nancy — servie par WhatsApp, Glovo et Yango Food.
           </motion.p>
 
           <motion.div variants={item} className="flex flex-wrap items-center gap-4">

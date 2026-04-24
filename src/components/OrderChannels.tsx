@@ -1,15 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import {
   buildWhatsappUrl,
   whatsappMessages,
   GLOVO_URL,
-  JUMIA_URL,
+  YANGO_URL,
 } from "@/lib/whatsapp";
 
 type Channel = {
-  key: "whatsapp" | "glovo" | "jumia";
+  key: "whatsapp" | "glovo" | "yango";
   name: string;
   tagline: string;
   description: string;
@@ -18,7 +19,7 @@ type Channel = {
   bg: string;
   textColor: string;
   badge?: string;
-  icon: React.ReactNode;
+  logo: React.ReactNode;
 };
 
 const channels: Channel[] = [
@@ -27,14 +28,14 @@ const channels: Channel[] = [
     name: "WhatsApp",
     tagline: "Direct, sans friction",
     description:
-      "Commandez en discutant. Menu, prix, paiement — tout se fait dans une conversation.",
+      "Commandez en discutant. Menu, prix, confirmation — tout se fait dans une conversation.",
     href: buildWhatsappUrl(whatsappMessages.heroCta),
     accent: "#25D366",
     bg: "#2C2415",
     textColor: "#FAF4E8",
     badge: "Recommandé",
-    icon: (
-      <svg viewBox="0 0 32 32" fill="currentColor" className="h-7 w-7">
+    logo: (
+      <svg viewBox="0 0 32 32" fill="currentColor" className="h-8 w-8">
         <path d="M23.09 8.83A9.9 9.9 0 0 0 16.02 6C10.37 6 5.79 10.58 5.79 16.22c0 1.8.47 3.56 1.37 5.12L5.7 27.1l5.88-1.54a10.17 10.17 0 0 0 4.44 1.01h.01c5.64 0 10.23-4.58 10.23-10.22a10.14 10.14 0 0 0-3.17-7.52zM16.02 24.83a8.45 8.45 0 0 1-4.32-1.18l-.31-.18-3.14.82.84-3.05-.2-.32a8.43 8.43 0 0 1-1.29-4.5c0-4.68 3.81-8.48 8.49-8.48a8.43 8.43 0 0 1 6 2.49 8.4 8.4 0 0 1 2.48 5.99c0 4.68-3.88 8.41-8.55 8.41z" />
       </svg>
     ),
@@ -46,30 +47,39 @@ const channels: Channel[] = [
     description:
       "Retrouvez-nous sur l'app jaune. Livraison rapide dans toute la zone couverte.",
     href: GLOVO_URL,
-    accent: "#FFC244",
+    accent: "#2C2415",
     bg: "#FFC244",
     textColor: "#2C2415",
-    icon: (
-      <svg viewBox="0 0 32 32" fill="currentColor" className="h-7 w-7">
-        <path d="M16 3C9.4 3 4 8.4 4 15c0 5 3.1 9.3 7.5 11v3h9v-3c4.4-1.7 7.5-6 7.5-11 0-6.6-5.4-12-12-12zm0 20a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" />
-      </svg>
+    logo: (
+      <div className="relative h-9 w-9">
+        <Image
+          src="/brand/glovo.svg"
+          alt="Glovo"
+          fill
+          className="object-contain"
+        />
+      </div>
     ),
   },
   {
-    key: "jumia",
-    name: "Jumia Food",
-    tagline: "Catalogue complet",
+    key: "yango",
+    name: "Yango Food",
+    tagline: "Nouveau à Abidjan",
     description:
-      "Parcourez notre menu complet, avis clients, et bons plans directement sur Jumia Food.",
-    href: JUMIA_URL,
-    accent: "#F68B1E",
+      "Également disponible via Yango Food. Livraison tracée jusqu'à votre porte.",
+    href: YANGO_URL,
+    accent: "#FC3F1D",
     bg: "#F5EDD8",
     textColor: "#2C2415",
-    icon: (
-      <svg viewBox="0 0 32 32" fill="currentColor" className="h-7 w-7">
-        <path d="M16 2L3 8v10c0 7.4 5.5 14 13 15 7.5-1 13-7.6 13-15V8L16 2zm0 2.8l10 4.7V18c0 5.9-4.3 11.3-10 12.1-5.7-.8-10-6.2-10-12.1V9.5l10-4.7z" />
-        <circle cx="16" cy="16" r="4" />
-      </svg>
+    logo: (
+      <div className="relative h-6 w-16">
+        <Image
+          src="/brand/yango.png"
+          alt="Yango"
+          fill
+          className="object-contain"
+        />
+      </div>
     ),
   },
 ];
@@ -114,7 +124,7 @@ export default function OrderChannels() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-base md:text-lg text-[var(--color-muted)] leading-relaxed"
           >
-            WhatsApp pour le contact direct. Glovo et Jumia Food pour la
+            WhatsApp pour le contact direct. Glovo et Yango Food pour la
             découverte et la livraison instantanée.
           </motion.p>
         </div>
@@ -134,7 +144,7 @@ export default function OrderChannels() {
                 ease: [0.22, 1, 0.36, 1],
                 delay: i * 0.1,
               }}
-              className="group relative flex flex-col overflow-hidden rounded-3xl p-8 md:p-10 transition-all duration-500 hover:-translate-y-2 hover:shadow-[var(--shadow-lift)]"
+              className="group relative flex flex-col overflow-hidden rounded-3xl p-8 md:p-10 min-h-[380px] transition-all duration-500 hover:-translate-y-2 hover:shadow-[var(--shadow-lift)]"
               style={{ backgroundColor: ch.bg, color: ch.textColor }}
             >
               {/* Giant watermark number */}
@@ -153,10 +163,10 @@ export default function OrderChannels() {
               )}
 
               <div
-                className="mb-6 grid h-14 w-14 place-items-center rounded-2xl transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110"
-                style={{ backgroundColor: ch.accent, color: ch.bg === ch.accent ? ch.textColor : "#fff" }}
+                className="mb-6 flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/90 p-2 transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-110"
+                style={{ color: ch.accent }}
               >
-                {ch.icon}
+                {ch.logo}
               </div>
 
               <p className="text-[11px] uppercase tracking-[0.3em] opacity-70 mb-2">
@@ -187,7 +197,8 @@ export default function OrderChannels() {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="mt-10 text-center text-xs text-[var(--color-muted)]"
         >
-          Prix légèrement majorés sur Glovo et Jumia pour couvrir les commissions plateformes.
+          Prix légèrement majorés sur Glovo et Yango pour couvrir les commissions plateformes.
+          Inscription en cours — les fiches officielles arrivent bientôt.
         </motion.p>
       </div>
     </section>

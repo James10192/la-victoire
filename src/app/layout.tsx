@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s · La Victoire",
   },
   description:
-    "Dark kitchen à Port-Bouët, Abidjan. Poisson et poulet braisés sur charbon, cuisine ivoirienne authentique. Commande directe via WhatsApp, Glovo et Jumia Food.",
+    "Dark kitchen à Port-Bouët, Abidjan. Poisson et poulet braisés sur charbon, cuisine ivoirienne authentique. Commande directe via WhatsApp, Glovo et Yango Food.",
   keywords: [
     "braisé Port-Bouët",
     "poisson braisé Abidjan",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "La Victoire — Saveurs Braisées d'Afrique",
     description:
-      "Poisson et poulet braisés à Port-Bouët, Abidjan. Commande WhatsApp, Glovo, Jumia Food.",
+      "Poisson et poulet braisés à Port-Bouët, Abidjan. Commande WhatsApp, Glovo, Yango Food.",
     images: ["/brand/logo-badge-dark.png"],
   },
   icons: {

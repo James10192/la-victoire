@@ -8,7 +8,7 @@ export default function StructuredData() {
     name: "La Victoire",
     alternateName: "La Victoire — Saveurs Braisées d'Afrique",
     description:
-      "Dark kitchen à Port-Bouët, Abidjan. Poisson et poulet braisés, cuisine ivoirienne authentique. Livraison via WhatsApp, Glovo, Jumia Food.",
+      "Dark kitchen à Port-Bouët, Abidjan. Poisson et poulet braisés, cuisine ivoirienne authentique. Livraison via WhatsApp, Glovo, Yango Food.",
     url: "https://lavictoire-abidjan.vercel.app",
     telephone: `+${WHATSAPP_NUMBER}`,
     priceRange: "$$",
@@ -68,9 +68,7 @@ export default function StructuredData() {
       ],
     },
     sameAs: [
-      "https://instagram.com/lavictoire.ci",
-      "https://tiktok.com/@lavictoire.ci",
-      "https://facebook.com/lavictoire.ci",
+      "https://www.facebook.com/profile.php?id=100087233409218",
     ],
   };
 

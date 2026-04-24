@@ -6,10 +6,16 @@ import {
   buildWhatsappUrl,
   whatsappMessages,
   WHATSAPP_NUMBER,
+  WHATSAPP_NUMBER_ALT,
+  FACEBOOK_URL,
 } from "@/lib/whatsapp";
 
+const formatCi = (n: string) =>
+  `+${n.slice(0, 3)} ${n.slice(3, 5)} ${n.slice(5, 7)} ${n.slice(7, 9)} ${n.slice(9, 11)} ${n.slice(11)}`;
+
 export default function Footer() {
-  const formattedPhone = `+${WHATSAPP_NUMBER.slice(0, 3)} ${WHATSAPP_NUMBER.slice(3, 5)} ${WHATSAPP_NUMBER.slice(5, 7)} ${WHATSAPP_NUMBER.slice(7, 9)} ${WHATSAPP_NUMBER.slice(9)}`;
+  const formattedPhone = formatCi(WHATSAPP_NUMBER);
+  const formattedPhoneAlt = formatCi(WHATSAPP_NUMBER_ALT);
 
   return (
     <footer
@@ -39,21 +45,20 @@ export default function Footer() {
             </p>
 
             <div className="flex flex-wrap gap-3">
-              {[
-                { label: "Instagram", href: "https://instagram.com/lavictoire.ci" },
-                { label: "TikTok", href: "https://tiktok.com/@lavictoire.ci" },
-                { label: "Facebook", href: "https://facebook.com/lavictoire.ci" },
-              ].map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-full border border-[var(--color-ink)]/20 px-4 py-2 text-xs font-medium transition-all hover:border-[var(--color-flame)] hover:text-[var(--color-flame)] hover:-translate-y-0.5"
-                >
-                  {s.label}
-                </a>
-              ))}
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-ink)]/20 px-4 py-2 text-xs font-medium transition-all hover:border-[var(--color-flame)] hover:text-[var(--color-flame)] hover:-translate-y-0.5"
+              >
+                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                  <path d="M22 12.07C22 6.52 17.52 2 12 2S2 6.52 2 12.07c0 5 3.66 9.14 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.77-3.89 1.09 0 2.24.19 2.24.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.93 8.44-9.93z" />
+                </svg>
+                Facebook
+              </a>
+              <span className="inline-flex items-center rounded-full bg-[var(--color-ink)]/5 px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-[var(--color-muted)]">
+                Instagram · TikTok · bientôt
+              </span>
             </div>
           </motion.div>
 
@@ -76,9 +81,15 @@ export default function Footer() {
                 <p className="text-[var(--color-muted)] mb-1">Téléphone</p>
                 <a
                   href={`tel:+${WHATSAPP_NUMBER}`}
-                  className="font-medium hover:text-[var(--color-flame)] transition-colors"
+                  className="block font-medium hover:text-[var(--color-flame)] transition-colors"
                 >
                   {formattedPhone}
+                </a>
+                <a
+                  href={`tel:+${WHATSAPP_NUMBER_ALT}`}
+                  className="block font-medium hover:text-[var(--color-flame)] transition-colors"
+                >
+                  {formattedPhoneAlt}
                 </a>
               </li>
               <li>
