@@ -1,7 +1,9 @@
 export const WHATSAPP_NUMBER = "2250142249553";
 export const WHATSAPP_NUMBER_ALT = "2250708413484";
 
+// TODO: replace with restaurant-specific fiche once registered on Glovo (e.g. https://glovoapp.com/ci/fr/abidjan/la-victoire-XXXXX/)
 export const GLOVO_URL = "https://glovoapp.com/ci/fr/abidjan/";
+// TODO: replace with restaurant-specific deep link once registered on Yango Food (e.g. https://yango.com/en_ci/r/la-victoire/)
 export const YANGO_URL = "https://yango.com/en_ci/";
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=100087233409218";
 
